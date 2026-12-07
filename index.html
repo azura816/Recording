@@ -985,7 +985,7 @@ details.cm-sec[open]>summary .chev{transform:rotate(90deg)}
 .chev{transition:transform .2s;color:var(--sub)}
 </style>
 <script>
-{
+(()=>{ 'use strict';
 const HOL={2026:'01-01 02-17 02-18 02-19 04-03 04-04 04-06 04-07 05-01 05-25 06-19 07-01 09-26 10-01 10-19 12-25 12-26',
            2027:'01-01 02-06 02-08 02-09 03-26 03-27 03-29 04-05 05-01 05-13 06-09 07-01 09-16 10-01 10-08 12-25 12-27'};
 const CUR=curMonth();
@@ -999,7 +999,7 @@ const sample=()=>({v:2,perDay:2,week:[1,1,1,1,1,0,0],hol:true,from:CUR,count:6,e
   routes:[{id:'a',name:'路线 A',fare:17.3,elig:true,passes:[{id:'a1',name:'月票',kind:'unlimited',price:570,trips:40,elig:false}]},
           {id:'b',name:'路线 B（示例）',fare:12.4,elig:true,passes:[{id:'b1',name:'40 程次票（示例）',kind:'trips',price:420,trips:40,elig:true}]}],
   months:{}});
-window.CM=LS.get('tb_commute',null); if(!CM||CM.v!==2||!Array.isArray(CM.routes)) CM=sample();
+window.CM=LS.get('tb_commute',null); if(!window.CM||window.CM.v!==2||!Array.isArray(window.CM.routes)) window.CM=sample();
 window.cmSave=()=>LS.set('tb_commute',CM);
 const D=()=>CM;
 const mo=k=>CM.months[k]||(CM.months[k]={leave:[],xLeave:0,xWork:0,xRides:0,other:0,fixed:'',prev:false});
@@ -1203,7 +1203,7 @@ function result(){
   drawChart();
 }
 window.renderCommute=()=>{ if(!built){build();renderRoutes();renderSettings();renderMonths()} result() };
-}
+})();
 </script>
 
 </body>

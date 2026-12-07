@@ -1,5 +1,5 @@
 // 离线缓存：App 本身离线可打开；同步请求不缓存
-const CACHE = 'lvzhang-v3';
+const CACHE = 'lvzhang-v4';
 const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -1,5 +1,5 @@
 // 离线缓存：App 本身离线可打开；同步请求不缓存
-const CACHE = 'lvzhang-v4';
+const CACHE = 'lvzhang-v6';
 const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -8,12 +8,12 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// 同源文件：先用网络（拿到最新版），没网时用缓存
+// 同源文件：每次先向服务器拿最新版（跳过浏览器缓存），没网时用缓存
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(new Request(e.request.url, { cache: 'no-cache' })).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
